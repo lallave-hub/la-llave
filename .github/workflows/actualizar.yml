@@ -1,0 +1,40 @@
+name: Actualizar propiedades
+
+on:
+  schedule:
+    - cron: "17 9 * * *"     # todos los días 06:17 hora de Argentina (09:17 UTC)
+  workflow_dispatch:          # botón "Run workflow" para actualizar a mano
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Traer propiedades de Tokko y Xintel
+        env:
+          TOKKO_GRAN_VALLE: ${{ secrets.TOKKO_GRAN_VALLE }}
+          TOKKO_FLORENCIA_ALONSO: ${{ secrets.TOKKO_FLORENCIA_ALONSO }}
+          TOKKO_FOCACCIA: ${{ secrets.TOKKO_FOCACCIA }}
+          TOKKO_JONSSON: ${{ secrets.TOKKO_JONSSON }}
+          TOKKO_FABAL: ${{ secrets.TOKKO_FABAL }}
+          XINTEL_MARCECA_URL: ${{ secrets.XINTEL_MARCECA_URL }}
+        run: python scripts/sync.py config.json data/properties.json
+
+      - name: Armar la página
+        run: python scripts/build.py site/template.html data/properties.json index.html
+
+      - name: Publicar cambios
+        run: |
+          git config user.name "La Llave bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html data/properties.json
+          git diff --cached --quiet || git commit -m "Actualización diaria de propiedades"
+          git push
