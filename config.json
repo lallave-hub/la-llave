@@ -1,0 +1,13 @@
+{
+  "agencies": [
+    {"id": "gvp", "name": "Gran Valle Propiedades", "crm": "tokko", "key_env": "TOKKO_GRAN_VALLE"},
+    {"id": "fa", "name": "Florencia Alonso Servicios Inmobiliarios", "crm": "tokko", "key_env": "TOKKO_FLORENCIA_ALONSO"},
+    {"id": "mbr", "name": "Marceca Bienes Raíces", "crm": "xintel2", "url_env": "XINTEL_MARCECA_URL",
+     "logo": "https://www.marceca.com.ar/img/logo-color-1.png", "web": "https://www.marceca.com.ar/",
+     "phone": "+54 9 299 635-0895", "email": "marceca.consultas@gmail.com",
+     "address": "Maestros Neuquinos 1190, piso 4, of. 3 - Neuquén Capital", "whatsapp": "5492994631134"},
+    {"id": "foc", "name": "Focaccia Inmobiliaria", "crm": "tokko", "key_env": "TOKKO_FOCACCIA"},
+    {"id": "jon", "name": "Jonsson Propiedades", "crm": "tokko", "key_env": "TOKKO_JONSSON"},
+    {"id": "fab", "name": "Fabal Organización Inmobiliaria", "crm": "tokko", "key_env": "TOKKO_FABAL"}
+  ]
+}
